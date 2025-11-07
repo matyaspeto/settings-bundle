@@ -79,6 +79,12 @@ interface SettingsManagerInterface
     public function resetToDefaultValues(object|string $settings): void;
 
     /**
+     * Reset all cached settings classes, to trigger a reload on new requests
+     * @return void
+     */
+    public function reset(): void;
+
+    /**
      * Checks if the given property of the given settings class was overwritten by an environment variable.
      * This only affects parameters with the EnvVarMode::OVERRIDE or OVERRIDE_PERSIST mode.
      * @template T of object
